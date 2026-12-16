@@ -10,6 +10,9 @@
   const $ = (id) => document.getElementById(id);
   const spec = config.modpack;
   const downloads = config.downloads;
+  const activeDownloads = Object.fromEntries(
+    Object.entries(downloads).filter(([, file]) => file.enabled !== false)
+  );
   const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[char]);
@@ -34,7 +37,7 @@
   }
 
   const fileLabels = { prism: "PR", curseforge: "CF", modrinth: "MR", extra: "EX" };
-  const cards = Object.entries(downloads).map(([id, file]) => {
+  const cards = Object.entries(activeDownloads).map(([id, file]) => {
     const url = safeDownloadURL(file.url);
     const action = url
       ? `<a class="btn btn-primary" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" aria-label="Baixar ${escapeHtml(file.title)}">Baixar <span aria-hidden="true">↓</span></a>`
@@ -55,7 +58,7 @@
   });
   $("download-grid").innerHTML = cards.join("");
 
-  const pending = Object.values(downloads).filter((file) => !safeDownloadURL(file.url)).length;
+  const pending = Object.values(activeDownloads).filter((file) => !safeDownloadURL(file.url)).length;
   $("download-footnote").textContent = pending
     ? `${pending} download(s) aguardando os links dos arquivos.`
     : "";
@@ -187,7 +190,7 @@
       </div>`;
     $("help-launcher").value = id;
     $("help-launcher").dispatchEvent(new Event("change"));
-    if (downloads[id]) $("help-file").value = id;
+    if (activeDownloads[id]) $("help-file").value = id;
     else if (id === "sklauncher" || id === "tlauncher" || id === "multimc") $("help-file").value = "prism";
     else if (id === "atlauncher") $("help-file").value = "modrinth";
   }
@@ -199,11 +202,11 @@
   const launcherSelect = $("help-launcher");
   guideIds.forEach((id) => launcherSelect.add(new Option(guides[id].label, id)));
   const fileSelect = $("help-file");
-  Object.entries(downloads).forEach(([id, file]) => fileSelect.add(new Option(`${file.title} (${file.format})`, id)));
+  Object.entries(activeDownloads).forEach(([id, file]) => fileSelect.add(new Option(`${file.title} (${file.format})`, id)));
   launcherSelect.addEventListener("change", () => {
     const isOther = launcherSelect.value === "outro";
     $("custom-launcher-field").hidden = !isOther;
-    if (downloads[launcherSelect.value]) fileSelect.value = launcherSelect.value;
+    if (activeDownloads[launcherSelect.value]) fileSelect.value = launcherSelect.value;
     else if (["sklauncher", "tlauncher", "multimc"].includes(launcherSelect.value)) fileSelect.value = "prism";
     else if (launcherSelect.value === "atlauncher") fileSelect.value = "modrinth";
   });
@@ -232,7 +235,7 @@
       `- RAM recomendada: ${display(spec.ram)}\n\n` +
       `Arquivo baixado: ${file.filename} (${file.size}).\n` +
       `Formato: ${file.type}.\n` +
-      `Descrição técnica: ${fileExplanations[fileId]}\n\n` +
+      `Descrição técnica: ${["prism", "curseforge", "modrinth"].includes(fileId) ? "Arquivo ZIP provisório e vazio (22 bytes). NÃO é um modpack instalável; solicite o arquivo real antes de tentar instalar." : fileExplanations[fileId]}\n\n` +
       `Explique de forma simples e em etapas como instalar esse arquivo no ${launcher}. ` +
       `Primeiro, verifique se o launcher importa esse formato diretamente. Se não importar, ` +
       `explique a instalação manual, incluindo Forge, Java, dependências e as pastas de configuração. ` +
