@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101310" />
+    <meta name="description" content="Baixe o Marmota Craft e veja como instalar no seu launcher de Minecraft." />
+    <title>Marmota Craft — Downloads</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="config.js"></script>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header container">
+        <a class="brand" href="#inicio" aria-label="Marmota Craft — início">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span>MARMOTA CRAFT</span>
+        </a>
+        <nav class="nav" aria-label="Navegação principal">
+          <a href="#downloads">Downloads</a>
+          <a href="#instalacao">Instalação</a>
+        </nav>
+      </header>
+
+      <main id="inicio" class="container">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="eyebrow"><span class="tiny-square" aria-hidden="true"></span> MINECRAFT JAVA · MODPACK</div>
+          <div class="hero-heading">
+            <div>
+              <h1 id="hero-title">Marmota Craft<span class="accent-dot">.</span></h1>
+              <p class="hero-subtitle">Baixe seu modpack e instale no launcher que preferir.</p>
+            </div>
+            <span class="version-pill" id="pack-version">Versão —</span>
+          </div>
+
+          <div class="spec-grid" aria-label="Especificações do modpack">
+            <div class="spec"><span class="spec-label">Minecraft</span><strong id="spec-minecraft">—</strong></div>
+            <div class="spec"><span class="spec-label">Loader</span><strong id="spec-loader">Forge</strong></div>
+            <div class="spec"><span class="spec-label">Java</span><strong id="spec-java">—</strong></div>
+            <div class="spec"><span class="spec-label">RAM recomendada</span><strong id="spec-ram">—</strong></div>
+            <div class="spec"><span class="spec-label">Quantidade de mods</span><strong id="spec-mods">A confirmar</strong></div>
+          </div>
+        </section>
+
+        <section id="downloads" class="section" aria-labelledby="download-title">
+          <div class="section-heading">
+            <div>
+              <span class="section-index">01 / DOWNLOAD</span>
+              <h2 id="download-title">Escolha seu arquivo</h2>
+              <p>Você precisa baixar apenas um deles.</p>
+            </div>
+          </div>
+          <div class="download-grid" id="download-grid"></div>
+          <p class="download-footnote" id="download-footnote" role="status"></p>
+        </section>
+
+        <section id="instalacao" class="section" aria-labelledby="install-title">
+          <div class="section-heading">
+            <div>
+              <span class="section-index">02 / INSTALAÇÃO</span>
+              <h2 id="install-title">Como instalar</h2>
+              <p>Selecione seu launcher para ver o passo a passo.</p>
+            </div>
+          </div>
+          <div class="install-box">
+            <div class="launcher-tabs" id="launcher-tabs" role="tablist" aria-label="Selecione um launcher"></div>
+            <div class="guide" id="guide-panel" role="tabpanel" tabindex="0" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section id="ajuda" class="section help-section" aria-labelledby="help-title">
+          <div class="section-heading">
+            <div>
+              <span class="section-index">03 / AJUDA</span>
+              <h2 id="help-title">Não conseguiu instalar?</h2>
+              <p>Copie um pedido de ajuda pronto para enviar a uma IA.</p>
+            </div>
+          </div>
+          <div class="help-box">
+            <div class="help-fields">
+              <label class="field"><span>Launcher</span><select id="help-launcher"></select></label>
+              <label class="field" id="custom-launcher-field" hidden><span>Nome do launcher</span><input id="custom-launcher" type="text" placeholder="Ex.: meu launcher" maxlength="80" /></label>
+              <label class="field"><span>Arquivo baixado</span><select id="help-file"></select></label>
+              <label class="field"><span>Sistema</span>
+                <select id="help-os">
+                  <option value="Windows">Windows</option>
+                  <option value="Linux">Linux</option>
+                  <option value="macOS">macOS</option>
+                </select>
+              </label>
+            </div>
+            <div class="help-actions">
+              <p>O texto inclui Minecraft, Forge, Java e o formato do arquivo.</p>
+              <div class="copy-area">
+                <button class="btn btn-primary" id="copy-prompt" type="button"><span aria-hidden="true">⧉</span> Copiar pedido de ajuda</button>
+                <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer container">
+        <span><span class="footer-dot" aria-hidden="true"></span> Marmota Craft</span>
+        <span>Minecraft Java Edition · Projeto da comunidade</span>
+      </footer>
+    </div>
+    <noscript><p class="noscript">Ative o JavaScript para ver os downloads e tutoriais.</p></noscript>
+  </body>
+</html>
