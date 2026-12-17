@@ -11,32 +11,32 @@ window.MARMOTA_CONFIG = {
     forge: "47.4.28",
     java: "17",
     ram: "6–8 GB",
-    mods: "A confirmar"
+    mods: "99"
   },
   downloads: {
     prism: {
       title: "Prism Launcher",
       type: "Instância Prism / MultiMC",
       filename: "Marmota-Craft_Prism_Launcher.zip",
-      size: "811,98 MB",
+      size: "867,34 MB",
       format: "ZIP",
-      url: "https://github.com/jsfael/site-marmota-craft/releases/download/v1.0.0/Marmota-Craft-Prism-TESTE.zip"
+      url: "https://github.com/jsfael/site-marmota-craft/releases/download/v1.0.0/Marmota-Craft_Prism_Launcher.zip"
     },
     curseforge: {
       title: "CurseForge",
       type: "Perfil CurseForge",
-      filename: "Marmota Craft_Curse_Forge.zip",
-      size: "444,89 MB",
+      filename: "Marmota-Craft_Curse_Forge.zip",
+      size: "465,71 MB",
       format: "ZIP",
-      url: "https://github.com/jsfael/site-marmota-craft/releases/download/v1.0.0/Marmota-Craft-CurseForge-TESTE.zip"
+      url: "https://github.com/jsfael/site-marmota-craft/releases/download/v1.0.0/Marmota-Craft_Curse_Forge.zip"
     },
     modrinth: {
       title: "Modrinth",
       type: "Modpack Modrinth",
       filename: "Marmota-Craft_Modrinth.mrpack",
-      size: "428,48 MB",
+      size: "449,53 MB",
       format: "MRPACK",
-      url: "https://github.com/jsfael/site-marmota-craft/releases/download/v1.0.0/Marmota-Craft-Modrinth-TESTE.zip"
+      url: "https://github.com/jsfael/site-marmota-craft/releases/download/v1.0.0/Marmota-Craft_Modrinth.mrpack"
     },
     extra: {
       enabled: false,

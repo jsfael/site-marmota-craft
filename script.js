@@ -215,7 +215,7 @@
     prism: "ZIP exportado como instância Prism/MultiMC. Normalmente contém mmc-pack.json, instance.cfg e dados da instância; a inclusão dos mods depende do que foi selecionado na exportação.",
     curseforge: "ZIP do perfil CurseForge. Normalmente contém manifest.json e overrides; parte dos mods pode ser obtida pelo launcher a partir das referências do manifesto.",
     modrinth: "Arquivo .mrpack, que internamente é um ZIP contendo modrinth.index.json e, possivelmente, overrides. O índice descreve os arquivos e downloads necessários.",
-    extra: "Este é somente um arquivo ZIP vazio de exemplo. O responsável pelo site substituirá o arquivo e seu link; o conteúdo real ainda não foi identificado."
+    extra: "Formato do arquivo adicional a confirmar."
   };
 
   function helpPrompt() {
@@ -226,6 +226,11 @@
     const file = downloads[fileId];
     const os = $("help-os").value;
 
+    const alternatives = Object.entries(activeDownloads)
+      .filter(([key]) => key !== fileId)
+      .map(([, item]) => `- ${item.title}: ${item.filename} (${item.format}) — ${item.url}`)
+      .join("\n");
+
     return `Quero instalar o modpack Marmota Craft no launcher ${launcher}, usando ${os}.\n\n` +
       `Informações do modpack:\n` +
       `- Minecraft: ${display(spec.minecraft)}\n` +
@@ -233,15 +238,18 @@
       `- Java: ${display(spec.java)}\n` +
       `- Versão do modpack: ${display(spec.version)}\n` +
       `- RAM recomendada: ${display(spec.ram)}\n\n` +
-      `Arquivo baixado: ${file.filename} (${file.size}).\n` +
-      `Formato: ${file.type}.\n` +
-      `Descrição técnica: ${["prism", "curseforge", "modrinth"].includes(fileId) ? "Arquivo ZIP provisório e vazio (22 bytes). NÃO é um modpack instalável; solicite o arquivo real antes de tentar instalar." : fileExplanations[fileId]}\n\n` +
-      `Explique de forma simples e em etapas como instalar esse arquivo no ${launcher}. ` +
-      `Primeiro, verifique se o launcher importa esse formato diretamente. Se não importar, ` +
-      `explique a instalação manual, incluindo Forge, Java, dependências e as pastas de configuração. ` +
-      `Não presuma que todos os mods estão dentro do arquivo; peça a estrutura interna do pacote se precisar. ` +
-      `Não sugira mudar a versão de Minecraft ou Forge sem motivo. ` +
-      `Se ocorrer um erro, diga qual log ou captura de tela devo fornecer.`;
+      `Baixei a versão para ${file.title}: ${file.filename} (${file.format}, ${file.size}).\n` +
+      `Descrição técnica: ${fileExplanations[fileId] || "Formato a confirmar."}\n\n` +
+      (id === "outro"
+        ? `O mesmo modpack também está disponível nestas outras exportações no site:\n${alternatives}\n\n` +
+          `Compare os três formatos e indique qual é mais compatível com ${launcher}. ` +
+          `Se for melhor usar outra exportação, diga exatamente qual devo baixar antes de explicar a instalação. `
+        : `Se o arquivo que baixei não for compatível com ${launcher}, considere estas alternativas:\n${alternatives}\n\n`) +
+      `Ensine a instalação passo a passo, começando por verificar se ${launcher} aceita a importação direta do formato recomendado. ` +
+      `Se exigir instalação manual, explique Forge, Java, dependências, mods e configurações. ` +
+      `Não presuma que todos os mods estão dentro do pacote; peça para conferir o manifesto ou a estrutura do arquivo quando necessário. ` +
+      `Não altere a versão do Minecraft ou do Forge sem motivo. ` +
+      `Se ocorrer erro, diga qual log ou captura de tela devo enviar.`;
   }
 
   async function copyText(text) {

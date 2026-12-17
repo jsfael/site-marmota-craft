@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="styles.css" />
     <script defer src="config.js"></script>
     <script defer src="script.js"></script>
+    <script defer src="mods.js"></script>
   </head>
   <body>
     <div class="page-shell">
@@ -20,6 +21,7 @@
         </a>
         <nav class="nav" aria-label="Navegação principal">
           <a href="#downloads">Downloads</a>
+          <a href="#mods">Mods</a>
           <a href="#instalacao">Instalação</a>
         </nav>
       </header>
@@ -56,10 +58,28 @@
           <p class="download-footnote" id="download-footnote" role="status"></p>
         </section>
 
+        <section id="mods" class="section" aria-labelledby="mods-title">
+          <div class="section-heading">
+            <div>
+              <span class="section-index">02 / MODS</span>
+              <h2 id="mods-title">Lista de mods <span class="mods-total">99</span></h2>
+            </div>
+          </div>
+          <details class="mods-box" id="mods-details">
+            <summary class="mods-toggle">Ver todos os mods <span class="mods-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="mods-content">
+              <label class="mods-search-label" for="mods-search">Buscar mod</label>
+              <input id="mods-search" class="mods-search" type="search" placeholder="Buscar por nome…" autocomplete="off" />
+              <p id="mods-results" class="mods-count" aria-live="polite">99 mods</p>
+              <ul id="mods-list" class="mods-list"></ul>
+            </div>
+          </details>
+        </section>
+
         <section id="instalacao" class="section" aria-labelledby="install-title">
           <div class="section-heading">
             <div>
-              <span class="section-index">02 / INSTALAÇÃO</span>
+              <span class="section-index">03 / INSTALAÇÃO</span>
               <h2 id="install-title">Como instalar</h2>
               <p>Selecione seu launcher para ver o passo a passo.</p>
             </div>
@@ -73,7 +93,7 @@
         <section id="ajuda" class="section help-section" aria-labelledby="help-title">
           <div class="section-heading">
             <div>
-              <span class="section-index">03 / AJUDA</span>
+              <span class="section-index">04 / AJUDA</span>
               <h2 id="help-title">Não conseguiu instalar?</h2>
               <p>Copie um pedido de ajuda pronto para enviar a uma IA.</p>
             </div>

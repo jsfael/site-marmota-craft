@@ -139,3 +139,23 @@ h2 { font-size: clamp(25px, 3.2vw, 32px); font-weight: 700; letter-spacing: -.03
   *, *::before, *::after { transition-duration: 0s !important; }
 }
 .card-how { display: inline-flex; align-self: start; margin-top: 12px; }
+
+/* Lista de mods: fechada por padrão para manter a página compacta. */
+.mods-total { color: var(--muted); font-size: .65em; font-weight: 600; vertical-align: middle; }
+.mods-box { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+.mods-toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 19px 23px; color: var(--text); font-weight: 650; cursor: pointer; list-style: none; }
+.mods-toggle::-webkit-details-marker { display: none; }
+.mods-toggle:hover { background: var(--surface-raised); }
+.mods-chevron { font-size: 23px; color: var(--accent); line-height: 1; transition: transform .15s; }
+.mods-box[open] .mods-chevron { transform: rotate(180deg); }
+.mods-content { border-top: 1px solid var(--line); padding: 22px; }
+.mods-search-label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 7px; }
+.mods-search { width: 100%; max-width: 380px; padding: 11px 13px; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--bg); color: var(--text); outline: none; }
+.mods-search:focus { border-color: var(--accent); }
+.mods-count { font-size: 12px; color: var(--muted); margin-top: 13px; }
+.mods-list { list-style: none; padding: 0; margin: 13px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 25px; }
+.mods-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); min-width: 0; font-size: 13px; }
+.mods-list a { color: var(--text); min-width: 0; overflow-wrap: anywhere; }
+.mods-list a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.mods-version { color: var(--muted); flex-shrink: 0; font-size: 11px; text-align: right; overflow-wrap: anywhere; max-width: 45%; }
+@media(max-width: 700px) { .mods-list { grid-template-columns: 1fr; } .mods-content { padding: 17px; } .mods-toggle { padding: 17px; } }
