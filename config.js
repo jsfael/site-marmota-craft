@@ -10,15 +10,15 @@ window.MARMOTA_CONFIG = {
     loader: "Forge",
     forge: "47.4.28",
     java: "17",
-    ram: "6–8 GB",
-    mods: "99"
+    ram: "6–8 GB"
   },
+  serverAddress: "ip.server.com",
   downloads: {
     prism: {
       title: "Prism Launcher",
       type: "Instância Prism / MultiMC",
       filename: "Marmota-Craft_Prism_Launcher.zip",
-      size: "867,34 MB",
+      size: "865 MB",
       format: "ZIP",
       url: "https://github.com/jsfael/site-marmota-craft/releases/download/v1.0.0/Marmota-Craft_Prism_Launcher.zip"
     },
@@ -26,7 +26,7 @@ window.MARMOTA_CONFIG = {
       title: "CurseForge",
       type: "Perfil CurseForge",
       filename: "Marmota-Craft_Curse_Forge.zip",
-      size: "465,71 MB",
+      size: "444 MB",
       format: "ZIP",
       url: "https://github.com/jsfael/site-marmota-craft/releases/download/v1.0.0/Marmota-Craft_Curse_Forge.zip"
     },
@@ -34,7 +34,7 @@ window.MARMOTA_CONFIG = {
       title: "Modrinth",
       type: "Modpack Modrinth",
       filename: "Marmota-Craft_Modrinth.mrpack",
-      size: "449,53 MB",
+      size: "429 MB",
       format: "MRPACK",
       url: "https://github.com/jsfael/site-marmota-craft/releases/download/v1.0.0/Marmota-Craft_Modrinth.mrpack"
     },

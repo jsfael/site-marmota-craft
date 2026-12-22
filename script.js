@@ -23,7 +23,9 @@
   $("spec-loader").textContent = `${display(spec.loader)} ${display(spec.forge)}`;
   $("spec-java").textContent = display(spec.java);
   $("spec-ram").textContent = display(spec.ram);
-  $("spec-mods").textContent = display(spec.mods);
+  const serverAddress = String(config.serverAddress ?? "").trim();
+  $("server-address").textContent = display(serverAddress);
+  $("copy-server").disabled = !serverAddress;
 
   function safeDownloadURL(value) {
     if (!value || !String(value).trim()) return null;
@@ -268,6 +270,16 @@
     field.remove();
     if (!ok) throw new Error("Não foi possível copiar");
   }
+
+  $("copy-server").addEventListener("click", async () => {
+    const status = $("server-copy-status");
+    try {
+      await copyText(serverAddress);
+      status.textContent = "IP copiado!";
+    } catch {
+      status.textContent = "Copie o endereço manualmente.";
+    }
+  });
 
   $("copy-prompt").addEventListener("click", async () => {
     const status = $("copy-status");

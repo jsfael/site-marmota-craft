@@ -2,6 +2,16 @@
   "use strict";
   const mods = [
   {
+    "name": "AE2 Things",
+    "version": "1.2.1",
+    "url": "https://www.curseforge.com/projects/609977"
+  },
+  {
+    "name": "AeroBlender",
+    "version": "1.20.1-1.0.1-neoforge",
+    "url": "https://modrinth.com/mod/1eaq94ok"
+  },
+  {
     "name": "Alex's Caves",
     "version": "2.0.2",
     "url": "https://modrinth.com/mod/U6GY0xp0"
@@ -140,6 +150,11 @@
     "name": "Curios API",
     "version": "5.14.1+1.20.1",
     "url": "https://modrinth.com/mod/vvuO3ImH"
+  },
+  {
+    "name": "Deep Aether",
+    "version": "1.20.1-1.1.7",
+    "url": "https://www.curseforge.com/projects/852465"
   },
   {
     "name": "Dungeons and Taverns",
@@ -317,6 +332,11 @@
     "url": "https://modrinth.com/mod/tagwiZkJ"
   },
   {
+    "name": "Powah",
+    "version": "5.0.11",
+    "url": "https://modrinth.com/mod/KZO4S4DO"
+  },
+  {
     "name": "Presence Footsteps (Forge)",
     "version": "1.20.1-1.9.1-beta.1",
     "url": "https://www.curseforge.com/projects/433068"
@@ -340,11 +360,6 @@
     "name": "Roughly Enough Items (REI)",
     "version": "12.1.785",
     "url": "https://modrinth.com/mod/nfn13YXA"
-  },
-  {
-    "name": "Runic Skills",
-    "version": "2.0.5",
-    "url": "https://modrinth.com/mod/t7ORhK67"
   },
   {
     "name": "S-Lib",
@@ -385,6 +400,11 @@
     "name": "Supplementaries",
     "version": "1.20-3.1.45",
     "url": "https://modrinth.com/mod/fFEIiSDQ"
+  },
+  {
+    "name": "TerraBlender",
+    "version": "3.0.1.11",
+    "url": "https://modrinth.com/mod/kkmrDlKT"
   },
   {
     "name": "Terralith",
@@ -497,6 +517,9 @@
     "url": "https://modrinth.com/mod/l6YH9Als"
   }
 ];
+  const total = String(mods.length);
+  document.getElementById("spec-mods").textContent = total;
+  document.getElementById("mods-total").textContent = total;
   const list = document.getElementById("mods-list");
   const search = document.getElementById("mods-search");
   const count = document.getElementById("mods-results");

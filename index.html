@@ -42,7 +42,17 @@
             <div class="spec"><span class="spec-label">Loader</span><strong id="spec-loader">Forge</strong></div>
             <div class="spec"><span class="spec-label">Java</span><strong id="spec-java">—</strong></div>
             <div class="spec"><span class="spec-label">RAM recomendada</span><strong id="spec-ram">—</strong></div>
-            <div class="spec"><span class="spec-label">Quantidade de mods</span><strong id="spec-mods">A confirmar</strong></div>
+            <div class="spec"><span class="spec-label">Quantidade de mods</span><strong id="spec-mods">—</strong></div>
+          </div>
+          <div class="server-box">
+            <div class="server-info">
+              <span class="spec-label">Endereço do servidor</span>
+              <strong id="server-address">—</strong>
+            </div>
+            <div class="server-actions">
+              <button class="btn btn-secondary" id="copy-server" type="button">Copiar IP</button>
+              <span class="copy-status" id="server-copy-status" role="status" aria-live="polite"></span>
+            </div>
           </div>
         </section>
 
@@ -62,7 +72,7 @@
           <div class="section-heading">
             <div>
               <span class="section-index">02 / MODS</span>
-              <h2 id="mods-title">Lista de mods <span class="mods-total">99</span></h2>
+              <h2 id="mods-title">Lista de mods <span class="mods-total" id="mods-total"></span></h2>
             </div>
           </div>
           <details class="mods-box" id="mods-details">
@@ -70,7 +80,7 @@
             <div class="mods-content">
               <label class="mods-search-label" for="mods-search">Buscar mod</label>
               <input id="mods-search" class="mods-search" type="search" placeholder="Buscar por nome…" autocomplete="off" />
-              <p id="mods-results" class="mods-count" aria-live="polite">99 mods</p>
+              <p id="mods-results" class="mods-count" aria-live="polite"></p>
               <ul id="mods-list" class="mods-list"></ul>
             </div>
           </details>
